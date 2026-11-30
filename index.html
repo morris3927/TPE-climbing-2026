@@ -219,9 +219,9 @@ footer li { break-inside: avoid; margin-bottom: 4px; }
   <div>
     <h4>行程</h4>
     <ul>
-      <li><a class="lnk" href="seg21.html" style="--c: var(--d2)"><i></i>第 2 + 1 段<span class="st">待走</span></a></li>
-      <li><a class="lnk" href="seg34.html" style="--c: var(--d3)"><i></i>第 3 + 4 段<span class="st">待走</span></a></li>
-      <li><a class="lnk" href="seg58.html" style="--c: var(--d4)"><i></i>第 5 + 8 段<span class="st">待走</span></a></li>
+      <li><a class="lnk done" href="seg21.html" style="--c: var(--d2)"><i></i>第 2 + 1 段<span class="st">✓</span></a></li>
+      <li><a class="lnk" href="seg34.html" style="--c: var(--d3)"><i></i>第 3 + 4 段<span class="st">12/1</span></a></li>
+      <li><a class="lnk done" href="seg58.html" style="--c: var(--d4)"><i></i>第 5 + 8 段<span class="st">✓</span></a></li>
       <li><a class="lnk done" href="seg67.html" style="--c: var(--d1)"><i></i>第 6 + 7 段<span class="st">✓ 11/27</span></a></li>
       <li><a class="lnk sub" href="seg2.html">備案：第 2 段單走</a></li>
       <li><a class="lnk sub" href="seg1.html">備案：第 1 段單走</a></li>
@@ -250,7 +250,7 @@ footer li { break-inside: avoid; margin-bottom: 4px; }
     <div class="stat hot"><b id="countdown">—</b><span>距認證截止 12/31</span></div>
     <div class="stat"><b>8 段</b><span>56 顆寶石</span></div>
     <div class="stat"><b>~130 km</b><span>含 38 km 河濱單車</span></div>
-    <div class="stat"><b>1 / 4</b><span>出走次數（Day 1 已完成）</span></div>
+    <div class="stat"><b>3 / 4</b><span>出走次數（剩第 3 + 4 段）</span></div>
   </div>
 </header>
 
@@ -271,20 +271,20 @@ footer li { break-inside: avoid; margin-bottom: 4px; }
   <h2>行程入口</h2>
   <p class="sub">點一下就進到那天的逐點時間表、寶石位置和交通。自己走的段用 Day 1 實測速度估（官方參考時間 × 0.65），和女友走的第 2 段照官方時間。</p>
   <div class="jump">
-    <a class="tile" href="seg21.html" style="--c: var(--d2)">
-      <div class="tile-top"><span class="segno">第 2 + 1 段</span><span class="badge">待走</span></div>
+    <a class="tile done" href="seg21.html" style="--c: var(--d2)">
+      <div class="tile-top"><span class="segno">第 2 + 1 段</span><span class="badge done">✓ 完成</span></div>
       <b class="ttl">二子坪 → 小油坑 → 二子坪 → 關渡</b>
       <span class="meta">第 2 段和女友正走，第 1 段自己反走 · 06:30 起登 → ~17:20 關渡</span>
       <span class="go">看逐點行程 →</span>
     </a>
     <a class="tile" href="seg34.html" style="--c: var(--d3)">
-      <div class="tile-top"><span class="segno">第 3 + 4 段</span><span class="badge">待走</span></div>
+      <div class="tile-top"><span class="segno">第 3 + 4 段</span><span class="badge">12/1（二）出發</span></div>
       <b class="ttl">冷水坑 → 七星山 → 風櫃嘴 → 大湖公園</b>
-      <span class="meta">小 15 直達冷水坑 · 06:00 出門 → ~16:40 到家</span>
+      <span class="meta">07:40 小 15 直達冷水坑 · 07:05 出門 → ~17:45 到家</span>
       <span class="go">看逐點行程 →</span>
     </a>
-    <a class="tile" href="seg58.html" style="--c: var(--d4)">
-      <div class="tile-top"><span class="segno">第 5 + 8 段</span><span class="badge">待走</span></div>
+    <a class="tile done" href="seg58.html" style="--c: var(--d4)">
+      <div class="tile-top"><span class="segno">第 5 + 8 段</span><span class="badge done">✓ 完成</span></div>
       <b class="ttl">碧山巖 → 劍潭，關渡騎到動物園</b>
       <span class="meta">先爬再騎 YouBike · 07:40 出門 → ~16:55 到家</span>
       <span class="go">看逐點行程 →</span>
@@ -492,7 +492,7 @@ const DAY_COLOR = { 1: "var(--d1)", 2: "var(--d2)", 3: "var(--d3)", 4: "var(--d4
 const OUTING = { 1: ["第 6 + 7 段", "seg67.html"], 2: ["第 2 + 1 段", "seg21.html"], 3: ["第 3 + 4 段", "seg34.html"], 4: ["第 5 + 8 段", "seg58.html"] };
 const KEY = "tgt2026-done";
 
-function load() { try { return JSON.parse(localStorage.getItem(KEY)) || [6, 7]; } catch (e) { return [6, 7]; } }
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || [1, 2, 5, 6, 7, 8]; } catch (e) { return [1, 2, 5, 6, 7, 8]; } }
 function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
 
 function render() {
